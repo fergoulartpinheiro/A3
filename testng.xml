@@ -1,0 +1,13 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Spotify - Casos de Uso">
+    <test name="Casos de uso" preserve-order="true">
+        <classes>
+            <class name="Test.LoginTest"/>
+            <class name="Test.CriarPlaylistTest"/>
+            <class name="Test.AdicionarMusicaTest"/>
+            <class name="Test.ReproduzirMusicaTest"/>
+            <class name="Test.PausarMusicaTest"/>
+            <class name="Test.RemoverMusicaTest"/>
+        </classes>
+    </test>
+</suite>
