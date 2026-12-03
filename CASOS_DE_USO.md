@@ -2,134 +2,157 @@
 
 ## 1. Introdução
 
-Este documento apresenta os principais casos de uso selecionados para o sistema Spotify, com o objetivo de identificar e descrever suas funcionalidades e os procedimentos necessários para executá-las.
+Este documento apresenta os principais casos de uso selecionados para o sistema Spotify, com o objetivo de identificar e descrever funcionalidades que serão utilizadas como base para a implementação dos testes automatizados.
 
-Os casos de uso definidos serão utilizados como base para a implementação dos testes automatizados, utilizando Java, Selenium e TestNG.
+A automação será desenvolvida utilizando Java, Selenium WebDriver e TestNG, permitindo verificar se as funcionalidades selecionadas apresentam o comportamento esperado.
 
-## 2. Tabela de Casos de Uso
+## 2. Atores do Sistema
 
-| ID | Nome do Caso de Uso | Função |
-|----|---------------------|--------|
+**Usuário:** pessoa que acessa o Spotify e utiliza suas funcionalidades, como realizar login, criar playlists, adicionar músicas, reproduzir, pausar e remover músicas.
+
+## 3. Tabela de Casos de Uso
+
+| ID | Nome do Caso de Uso | Descrição |
+|---|---|---|
 | UC01 | Realizar Login | Permitir que o usuário acesse sua conta no Spotify. |
 | UC02 | Criar Playlist | Permitir que o usuário crie uma nova playlist. |
-| UC03 | Adicionar Música | Permitir que o usuário adicione músicas a uma playlist existente. |
+| UC03 | Adicionar Música | Permitir que o usuário adicione uma música a uma playlist existente. |
 | UC04 | Reproduzir Música | Permitir que o usuário inicie a reprodução de uma música. |
 | UC05 | Pausar Música | Permitir que o usuário pause uma música em reprodução. |
-| UC06 | Remover Música | Permitir que o usuário remova músicas de uma playlist. |
-## 3. Descrição dos Casos de Uso
+| UC06 | Remover Música | Permitir que o usuário remova uma música de uma playlist. |
+
+## 4. Descrição dos Casos de Uso
 
 ### UC01 – Realizar Login
 
 **Objetivo:** Permitir que o usuário acesse sua conta no Spotify.
 
-**Pré-condição:** O usuário deve possuir uma conta cadastrada.
+**Ator principal:** Usuário.
 
-**Passo a passo:**
+**Pré-condições:**
+- O usuário deve possuir uma conta cadastrada no Spotify.
+- O sistema deve estar acessível.
 
-1. Acessar o site do Spotify.
-2. Localizar e clicar na opção de login.
-3. Informar o e-mail ou nome de usuário.
-4. Informar a senha.
-5. Confirmar os dados de acesso.
-6. Aguardar a autenticação.
-7. Verificar se o acesso à conta foi realizado.
+**Fluxo principal:**
+1. O usuário acessa o site do Spotify.
+2. Seleciona a opção de login.
+3. Informa seu e-mail ou nome de usuário.
+4. Informa sua senha.
+5. Confirma os dados de acesso.
+6. O sistema realiza a autenticação.
+7. O usuário é direcionado ao ambiente principal do Spotify.
 
 **Resultado esperado:** O sistema autentica o usuário e permite o acesso à sua conta.
-`
+
 ### UC02 – Criar Playlist
 
 **Objetivo:** Permitir que o usuário crie uma nova playlist.
 
-**Pré-condição:** O usuário deve estar autenticado no Spotify.
+**Ator principal:** Usuário.
 
-**Passo a passo:**
+**Pré-condições:**
+- O usuário deve estar autenticado no Spotify.
+- O sistema deve estar acessível.
 
-1. Acessar a conta do Spotify.
-2. Localizar a opção de criar playlist.
-3. Clicar na opção correspondente.
-4. Informar o nome desejado para a playlist.
-5. Confirmar a criação.
-6. Localizar a nova playlist na biblioteca.
-7. Verificar se a playlist foi criada corretamente.
+**Fluxo principal:**
+1. O usuário acessa sua conta no Spotify.
+2. Localiza a opção de criar playlist.
+3. Seleciona a opção correspondente.
+4. O sistema disponibiliza uma nova playlist.
+5. O usuário informa ou altera o nome da playlist, quando necessário.
+6. O usuário confirma a criação.
+7. O sistema disponibiliza a playlist na biblioteca do usuário.
 
-**Resultado esperado:** O sistema cria uma nova playlist e a disponibiliza na biblioteca do usuário.
-
+**Resultado esperado:** Uma nova playlist é criada e fica disponível na biblioteca do usuário.
 
 ### UC03 – Adicionar Música
 
 **Objetivo:** Permitir que o usuário adicione uma música a uma playlist existente.
 
-**Pré-condição:** O usuário deve estar autenticado e possuir uma playlist criada.
+**Ator principal:** Usuário.
 
-**Passo a passo:**
+**Pré-condições:**
+- O usuário deve estar autenticado no Spotify.
+- Deve existir uma playlist disponível na biblioteca do usuário.
+- A música desejada deve estar disponível no catálogo do Spotify.
 
-1. Acessar o Spotify.
-2. Pesquisar a música desejada.
-3. Localizar a música nos resultados da pesquisa.
-4. Abrir as opções disponíveis para a música.
-5. Selecionar a opção de adicionar à playlist.
-6. Escolher a playlist desejada.
-7. Confirmar a operação.
-8. Acessar a playlist e verificar se a música foi adicionada.
+**Fluxo principal:**
+1. O usuário acessa o Spotify.
+2. Pesquisa a música desejada.
+3. Localiza a música nos resultados da pesquisa.
+4. Abre as opções disponíveis para a música.
+5. Seleciona a opção de adicionar à playlist.
+6. Escolhe a playlist desejada.
+7. Confirma a operação, quando necessário.
+8. Acessa a playlist para verificar a inclusão da música.
 
 **Resultado esperado:** A música é adicionada corretamente à playlist selecionada.
-
-
-
-**Resultado esperado:** A música é removida corretamente da playlist selecionada.
 
 ### UC04 – Reproduzir Música
 
 **Objetivo:** Permitir que o usuário inicie a reprodução de uma música.
 
-**Pré-condição:** O usuário deve conseguir acessar o Spotify e localizar uma música disponível para reprodução.
+**Ator principal:** Usuário.
 
-**Passo a passo:**
+**Pré-condições:**
+- O usuário deve conseguir acessar o Spotify.
+- Deve existir uma música disponível para reprodução.
 
-1. Acessar o Spotify.
-2. Pesquisar a música desejada.
-3. Localizar a música nos resultados.
-4. Selecionar a música.
-5. Clicar no botão de reprodução.
-6. Verificar se o player indica que a música está sendo reproduzida.
+**Fluxo principal:**
+1. O usuário acessa o Spotify.
+2. Localiza uma música por meio da pesquisa ou de uma playlist.
+3. Seleciona a música desejada.
+4. Aciona o botão de reprodução.
+5. O sistema inicia a reprodução da música.
+6. O usuário verifica o estado do player.
 
-**Resultado esperado:** O sistema inicia a reprodução da música selecionada.
+**Resultado esperado:** A música selecionada começa a ser reproduzida pelo player do Spotify.
 
-### UC05– Pausar Música
+### UC05 – Pausar Música
 
 **Objetivo:** Permitir que o usuário pause uma música que está sendo reproduzida.
 
-**Pré-condição:** Deve existir uma música em reprodução.
+**Ator principal:** Usuário.
 
-**Passo a passo:**
+**Pré-condições:**
+- O usuário deve conseguir acessar o Spotify.
+- Deve existir uma música em reprodução.
 
-1. Acessar o Spotify.
-2. Iniciar a reprodução de uma música.
-3. Localizar os controles do player.
-4. Clicar no botão de pausa.
-5. Verificar se o player indica que a reprodução foi pausada.
+**Fluxo principal:**
+1. O usuário acessa o Spotify.
+2. Inicia a reprodução de uma música.
+3. Localiza os controles do player.
+4. Aciona o botão de pausa.
+5. O sistema interrompe temporariamente a reprodução.
+6. O player atualiza seu estado para indicar que a música está pausada.
 
-**Resultado esperado:** O sistema interrompe temporariamente a reprodução da música.
+**Resultado esperado:** A reprodução da música é pausada, permanecendo disponível para ser retomada posteriormente.
 
 ### UC06 – Remover Música
 
 **Objetivo:** Permitir que o usuário remova uma música de uma playlist.
 
-**Pré-condição:** O usuário deve estar autenticado e possuir uma playlist com pelo menos uma música.
+**Ator principal:** Usuário.
 
-**Passo a passo:**
+**Pré-condições:**
+- O usuário deve estar autenticado no Spotify.
+- Deve existir uma playlist criada.
+- A playlist deve possuir pelo menos uma música.
 
-1. Acessar o Spotify.
-2. Abrir a biblioteca de playlists.
-3. Selecionar a playlist desejada.
-4. Localizar a música que deseja remover.
-5. Abrir as opções disponíveis para a música.
-6. Selecionar a opção de remover da playlist.
-7. Confirmar a operação, caso solicitado.
-8. Verificar se a música não aparece mais na playlist.
+**Fluxo principal:**
+1. O usuário acessa o Spotify.
+2. Abre sua biblioteca de playlists.
+3. Seleciona a playlist desejada.
+4. Localiza a música que deseja remover.
+5. Abre as opções disponíveis para a música.
+6. Seleciona a opção de remover da playlist.
+7. Confirma a operação, caso solicitado.
+8. Verifica se a música não aparece mais na playlist.
 
-## 4. Considerações Finais
+**Resultado esperado:** A música selecionada é removida da playlist, sem afetar as demais músicas.
 
-Os sete casos de uso apresentados representam funcionalidades importantes do Spotify e servirão como referência para o desenvolvimento dos testes automatizados.
+## 5. Considerações Finais
 
-A implementação dos testes permitirá verificar se as funcionalidades selecionadas apresentam o comportamento esperado durante sua execução.
+Os seis casos de uso apresentados representam funcionalidades importantes do Spotify e servem como referência para o desenvolvimento dos testes automatizados.
+
+A implementação dos testes com Java, Selenium WebDriver e TestNG permite verificar o comportamento das funcionalidades selecionadas, contribuindo para a validação do sistema e para a identificação de possíveis falhas durante sua utilização.
